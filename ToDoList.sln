@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36221.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Classes", "App.Classes\Classes.csproj", "{9B1D575D-7FCF-48F1-A046-F4377649E011}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Back", "App.Back\Back.csproj", "{3BA3877D-D16D-4199-979C-94C01609DFA9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Front", "Front\Front.csproj", "{1FE3AE27-FA3D-42AC-8569-5E996CBF7456}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9B1D575D-7FCF-48F1-A046-F4377649E011}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B1D575D-7FCF-48F1-A046-F4377649E011}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B1D575D-7FCF-48F1-A046-F4377649E011}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B1D575D-7FCF-48F1-A046-F4377649E011}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3BA3877D-D16D-4199-979C-94C01609DFA9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3BA3877D-D16D-4199-979C-94C01609DFA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3BA3877D-D16D-4199-979C-94C01609DFA9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3BA3877D-D16D-4199-979C-94C01609DFA9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1FE3AE27-FA3D-42AC-8569-5E996CBF7456}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1FE3AE27-FA3D-42AC-8569-5E996CBF7456}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1FE3AE27-FA3D-42AC-8569-5E996CBF7456}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1FE3AE27-FA3D-42AC-8569-5E996CBF7456}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {58A1D288-ADD2-455A-82E3-AB96CB5182D7}
+	EndGlobalSection
+EndGlobal

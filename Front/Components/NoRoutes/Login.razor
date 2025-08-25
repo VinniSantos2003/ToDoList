@@ -1,0 +1,30 @@
+﻿@inject HtmlUserServices HtmlUserServices;
+
+<h3>Login</h3>
+
+    <div class="login">
+    <EditForm Model="@loginUser" OnValidSubmit="@logarUsuario" FormName="loginForm">
+            <DataAnnotationsValidator />
+            <div class="login-label">
+                <label>Email:</label>
+            <InputText type="email" placeholder="your name" @bind-Value="loginUser.Email"></InputText>
+            <ValidationMessage For="@(() => loginUser.Email)" />
+            </div>
+            <div class="login-label">
+                <label>Senha:</label>
+            <InputText type="password" placeholder="your password" @bind-Value="loginUser.Password"></InputText>
+            <ValidationMessage For="@(() => loginUser.Password)" />
+            </div>
+            <button class="register-button" type="submit">Logar</button>
+            <button class="register-button" type="reset">Apagar tudo</button>
+        </EditForm>
+    </div>
+
+@code {
+    LoginContract loginUser = new LoginContract();
+
+    private void logarUsuario(LoginContract loginUser)
+    {
+        
+    }
+}

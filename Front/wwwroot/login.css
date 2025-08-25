@@ -1,0 +1,35 @@
+﻿.register {
+    display: flex;
+    justify-content: center; /* Centraliza os itens horizontalmente */
+    align-items: center; /* Centraliza os itens verticalmente */
+    height: 100vh;
+    /*border: 6px solid blue;*/
+}
+.register-label {
+    background-color: lightblue;
+    color: black;
+    padding: 10px;
+    margin: 3px;
+    border-radius: 10px;
+}
+.register-button {
+
+    padding: 5px;
+    color: gray;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.login{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   height: 100vh;
+}
+.login-label{
+    background-color: lightgreen;
+    padding: 10px;
+    margin: 5px;
+
+}
+

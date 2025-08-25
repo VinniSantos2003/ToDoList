@@ -1,0 +1,92 @@
+﻿@page "/"
+@page "/registration"
+@inject HtmlUserServices HtmlUserServices;
+@rendermode InteractiveServer
+
+<PageTitle>Página de Login</PageTitle>
+
+@if (hasAccount)
+{
+    <div class="login">
+        <EditForm Model="@loginUser" OnValidSubmit="@logUser" FormName="lf">
+            <DataAnnotationsValidator />
+            <div class="login-label">
+                <label>Email:</label>
+                <InputText type="email" placeholder="your name" @bind-Value="loginUser.Email"></InputText>
+                <ValidationMessage For="@(() => loginUser.Email)" />
+            </div>
+            <div class="login-label">
+                <label>Senha:</label>
+                <InputText type="password" placeholder="your password" @bind-Value="loginUser.Password"></InputText>
+                <ValidationMessage For="@(() => loginUser.Password)" />
+            </div>
+            <button class="register-button" type="submit">Logar</button>
+            <button class="register-button" type="reset">Apagar tudo</button>
+            <button class="register-button" type="button" @onclick="hasAccountFlip">Não possui uma conta?</button>
+        </EditForm>
+
+    </div>
+}
+else
+{
+    <div class="register">
+        <EditForm Model="@newUser" OnValidSubmit="@registerUser" FormName="registrationForm">
+            <DataAnnotationsValidator />
+            <!--ValidationSummary/-->
+            <div class="register-label">
+                <label>Nome:</label>
+                <InputText type="text" placeholder="your name" @bind-value="newUser.Name" />
+                <ValidationMessage For="@(() => newUser.Name)" />
+            </div>
+            <div class="register-label">
+                <label>Email:</label>
+                <InputText type="email" placeholder="email@domain.com" @bind-value="newUser.Email" />
+                <ValidationMessage For="@(() => newUser.Email)" />
+            </div>
+            <div class="register-label">
+                <label>Password:</label>
+                <InputText type="password" placeholder="your password" @bind-value="newUser.Password" />
+                <ValidationMessage For="@(() => newUser.Password)" />
+            </div>
+            <button class="register-button" type="submit">Registrar</button>
+            <button class="register-button" type="reset">Limpar campos</button>
+            <button class="register-button" type="button" @onclick="hasAccountFlip"> Já possui uma conta?</button>
+        </EditForm>
+    </div>
+}
+
+
+@code {
+    private bool hasAccount = true;
+    UserContract newUser = new();
+    LoginContract loginUser = new();
+
+    private void hasAccountFlip()
+    {
+        hasAccount = !hasAccount;
+    }
+    private void logUser()
+    {
+        log(loginUser);
+    }
+    private async void registerUser()
+    {
+        await HtmlUserServices.PostUser(newUser);
+        log(newUser);
+    }
+    private void log(UserContract user)
+    {
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine($"Log: {DateTime.Now}");
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine($"Nome do usuário{user.Name}\nEmail do usuário:{user.Email}\nSenha do usuário:{user.Password}");
+    }
+    private void log(LoginContract user)
+    {
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine($"Log: {DateTime.Now}");
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine($"Email do usuário:{user.Email}\nSenha do usuário:{user.Password}");
+    }
+}
+}
